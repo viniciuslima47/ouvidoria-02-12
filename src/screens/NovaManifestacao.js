@@ -1,74 +1,74 @@
-import { StatusBar } from 'expo-status-bar';
-import { useState } from 'react';
+import { StatusBar } from "expo-status-bar";
+import { useState } from "react";
 import {
-    Alert,
-    ScrollView,
-    StyleSheet,
-    Switch,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View,
-} from 'react-native';
+  Alert,
+  ScrollView,
+  StyleSheet,
+  Switch,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View,
+} from "react-native";
 
-import { useManifestacoes } from '../context/ManifestacoesContext';
+import { useManifestacoes } from "../context/ManifestacoesContext";
 
-const VERDE = '#20B77A';
+const VERDE = "#20B77A";
 
 const tipos = [
-  { label: 'Reclamação' },
-  { label: 'Sugestão' },
-  { label: 'Elogio' },
+  { label: "Reclamação" },
+  { label: "Sugestão" },
+  { label: "Elogio" },
 ];
 
 const categoriasReclamacao = [
-  'Ar condicionado quebrado',
-  'Computador quebrado',
-  'Projetor com defeito',
-  'Lâmpada queimada',
-  'Cadeira danificada',
-  'Mesa danificada',
-  'Problema de limpeza',
-  'Problema elétrico',
-  'Problema hidráulico',
-  'Outro',
+  "Ar condicionado quebrado",
+  "Computador quebrado",
+  "Projetor com defeito",
+  "Lâmpada queimada",
+  "Cadeira danificada",
+  "Mesa danificada",
+  "Problema de limpeza",
+  "Problema elétrico",
+  "Problema hidráulico",
+  "Outro",
 ];
 
 const locais = [
-  'Laboratório 1',
-  'Laboratório 2',
-  'Laboratório 3',
-  'Laboratório 4',
-  'Laboratório 5',
-  'Laboratório 6',
-  'Laboratório 7',
-  'Laboratório 8',
-  'Sala D1',
-  'Sala D2',
-  'Sala D3',
-  'Sala D4',
-  'Sala D5',
-  'Sala D6',
-  'Sala D7',
-  'Sala D8',
-  'Sala D9',
-  'Sala D10',
-  'Sala D11',
-  'Sala D12',
-  'Sala D13',
-  'Sala D14',
-  'Sala D15',
-  'Sala D16',
+  "Laboratório 1",
+  "Laboratório 2",
+  "Laboratório 3",
+  "Laboratório 4",
+  "Laboratório 5",
+  "Laboratório 6",
+  "Laboratório 7",
+  "Laboratório 8",
+  "Sala D1",
+  "Sala D2",
+  "Sala D3",
+  "Sala D4",
+  "Sala D5",
+  "Sala D6",
+  "Sala D7",
+  "Sala D8",
+  "Sala D9",
+  "Sala D10",
+  "Sala D11",
+  "Sala D12",
+  "Sala D13",
+  "Sala D14",
+  "Sala D15",
+  "Sala D16",
 ];
 
 export default function NovaManifestacaoScreen({ navigation }) {
   const { adicionarManifestacao } = useManifestacoes();
-  const [titulo, setTitulo] = useState('');
-  const [tipo, setTipo] = useState('Reclamação');
-  const [descricao, setDescricao] = useState('');
+  const [titulo, setTitulo] = useState("");
+  const [tipo, setTipo] = useState("Reclamação");
+  const [descricao, setDescricao] = useState("");
   const [anonima, setAnonima] = useState(false);
-  const [categoria, setCategoria] = useState('');
-  const [local, setLocal] = useState('');
+  const [categoria, setCategoria] = useState("");
+  const [local, setLocal] = useState("");
   const [categoriaAberta, setCategoriaAberta] = useState(false);
   const [localAberto, setLocalAberto] = useState(false);
   const [enviando, setEnviando] = useState(false);
@@ -76,7 +76,10 @@ export default function NovaManifestacaoScreen({ navigation }) {
   async function enviarManifestacao() {
     if (enviando) return;
     if (!titulo.trim() || !descricao.trim()) {
-      Alert.alert('Campos obrigatórios', 'Preencha o título e a descrição da manifestação.');
+      Alert.alert(
+        "Campos obrigatórios",
+        "Preencha o título e a descrição da manifestação.",
+      );
       return;
     }
 
@@ -90,18 +93,23 @@ export default function NovaManifestacaoScreen({ navigation }) {
       categoria: categoria || null,
       local: local || null,
       anonima,
-      status: 'Recebida',
+      status: "Recebida",
       protocolo,
     };
 
     setEnviando(true);
     try {
       await adicionarManifestacao(novaManifestacao);
-      Alert.alert('Manifestação registrada!', 'Sua manifestação foi enviada com sucesso.', [
-        { text: 'OK', onPress: () => navigation?.goBack() },
-      ]);
+      Alert.alert(
+        "Manifestação registrada!",
+        "Sua manifestação foi enviada com sucesso.",
+        [{ text: "OK", onPress: () => gation.navigate("ReclamacoesScreen") }],
+      );
     } catch {
-      Alert.alert('Erro', 'Não foi possível enviar agora. Verifique sua conexão e tente novamente.');
+      Alert.alert(
+        "Erro",
+        "Não foi possível enviar agora. Verifique sua conexão e tente novamente.",
+      );
     } finally {
       setEnviando(false);
     }
@@ -109,13 +117,13 @@ export default function NovaManifestacaoScreen({ navigation }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style='light' />
 
       <View style={styles.header}>
         <TouchableOpacity
           onPress={() => navigation?.goBack()}
           style={styles.voltar}
-          accessibilityLabel="Voltar"
+          accessibilityLabel='Voltar'
         >
           <Text style={styles.voltarTexto}>‹</Text>
         </TouchableOpacity>
@@ -132,7 +140,7 @@ export default function NovaManifestacaoScreen({ navigation }) {
         style={styles.scroll}
         contentContainerStyle={styles.conteudo}
         showsVerticalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
+        keyboardShouldPersistTaps='handled'
       >
         <View style={styles.introducao}>
           <Text style={styles.tituloSecao}>Conte para nós</Text>
@@ -145,8 +153,8 @@ export default function NovaManifestacaoScreen({ navigation }) {
           <Text style={styles.label}>Título da manifestação *</Text>
           <TextInput
             style={styles.input}
-            placeholder="Ex.: Problemas na biblioteca"
-            placeholderTextColor="#97A19A"
+            placeholder='Ex.: Problemas na biblioteca'
+            placeholderTextColor='#97A19A'
             value={titulo}
             onChangeText={setTitulo}
             maxLength={100}
@@ -168,7 +176,7 @@ export default function NovaManifestacaoScreen({ navigation }) {
                     selecionado && styles.tipoSelecionado,
                   ]}
                   onPress={() => setTipo(item.label)}
-                  accessibilityRole="radio"
+                  accessibilityRole='radio'
                   accessibilityState={{ selected: selecionado }}
                 >
                   <Text
@@ -199,10 +207,10 @@ export default function NovaManifestacaoScreen({ navigation }) {
                 !categoria && styles.dropdownPlaceholder,
               ]}
             >
-              {categoria || 'Selecione a categoria'}
+              {categoria || "Selecione a categoria"}
             </Text>
             <Text style={styles.dropdownSeta}>
-              {categoriaAberta ? '▲' : '▼'}
+              {categoriaAberta ? "▲" : "▼"}
             </Text>
           </TouchableOpacity>
 
@@ -230,9 +238,7 @@ export default function NovaManifestacaoScreen({ navigation }) {
                     >
                       {item}
                     </Text>
-                    {selecionado && (
-                      <Text style={styles.dropdownCheck}>✓</Text>
-                    )}
+                    {selecionado && <Text style={styles.dropdownCheck}>✓</Text>}
                   </TouchableOpacity>
                 );
               })}
@@ -255,11 +261,9 @@ export default function NovaManifestacaoScreen({ navigation }) {
                 !local && styles.dropdownPlaceholder,
               ]}
             >
-              {local || 'Selecione o local'}
+              {local || "Selecione o local"}
             </Text>
-            <Text style={styles.dropdownSeta}>
-              {localAberto ? '▲' : '▼'}
-            </Text>
+            <Text style={styles.dropdownSeta}>{localAberto ? "▲" : "▼"}</Text>
           </TouchableOpacity>
 
           {localAberto && (
@@ -306,12 +310,12 @@ export default function NovaManifestacaoScreen({ navigation }) {
           <Text style={styles.label}>Descrição *</Text>
           <TextInput
             style={[styles.input, styles.textArea]}
-            placeholder="Descreva sua manifestação com o máximo de detalhes possível..."
-            placeholderTextColor="#97A19A"
+            placeholder='Descreva sua manifestação com o máximo de detalhes possível...'
+            placeholderTextColor='#97A19A'
             value={descricao}
             onChangeText={setDescricao}
             multiline
-            textAlignVertical="top"
+            textAlignVertical='top'
             maxLength={2000}
           />
           <Text style={styles.contador}>
@@ -330,8 +334,8 @@ export default function NovaManifestacaoScreen({ navigation }) {
           <Switch
             value={anonima}
             onValueChange={setAnonima}
-            trackColor={{ false: '#DCE5DE', true: VERDE }}
-            thumbColor="#FFFFFF"
+            trackColor={{ false: "#DCE5DE", true: VERDE }}
+            thumbColor='#FFFFFF'
           />
         </View>
 
@@ -341,9 +345,7 @@ export default function NovaManifestacaoScreen({ navigation }) {
           disabled={enviando}
           activeOpacity={0.8}
         >
-          <Text style={styles.botaoEnviarTexto}>
-            Enviar manifestação →
-          </Text>
+          <Text style={styles.botaoEnviarTexto}>Enviar manifestação →</Text>
         </TouchableOpacity>
 
         <TouchableOpacity
@@ -363,7 +365,7 @@ export default function NovaManifestacaoScreen({ navigation }) {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#F4F7F5',
+    backgroundColor: "#F4F7F5",
   },
   header: {
     backgroundColor: VERDE,
@@ -372,18 +374,18 @@ const styles = StyleSheet.create({
     paddingHorizontal: 24,
     borderBottomLeftRadius: 25,
     borderBottomRightRadius: 25,
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     elevation: 5,
   },
   voltar: {
     width: 36,
     height: 42,
-    justifyContent: 'center',
+    justifyContent: "center",
     marginRight: 10,
   },
   voltarTexto: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 38,
     lineHeight: 42,
   },
@@ -391,12 +393,12 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   headerTitulo: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 23,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   headerSubtitulo: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 13,
     marginTop: 5,
   },
@@ -411,13 +413,13 @@ const styles = StyleSheet.create({
     marginBottom: 24,
   },
   tituloSecao: {
-    color: '#17211D',
+    color: "#17211D",
     fontSize: 22,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginBottom: 7,
   },
   textoAuxiliar: {
-    color: '#66736C',
+    color: "#66736C",
     fontSize: 13,
     lineHeight: 20,
   },
@@ -425,86 +427,86 @@ const styles = StyleSheet.create({
     marginBottom: 22,
   },
   label: {
-    color: '#202923',
+    color: "#202923",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
     marginBottom: 10,
   },
   input: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: '#DDE5DF',
+    borderColor: "#DDE5DF",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 14,
     fontSize: 14,
-    color: '#202923',
+    color: "#202923",
   },
   tiposContainer: {
-    flexDirection: 'column',
+    flexDirection: "column",
     gap: 10,
   },
   tipoCard: {
-    width: '100%',
+    width: "100%",
     minHeight: 60,
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: '#DDE5DF',
+    borderColor: "#DDE5DF",
     borderRadius: 12,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'flex-start',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "flex-start",
     paddingHorizontal: 18,
     paddingVertical: 14,
     gap: 12,
   },
   tipoSelecionado: {
-    backgroundColor: '#E5F7ED',
+    backgroundColor: "#E5F7ED",
     borderColor: VERDE,
   },
   tipoTexto: {
-    color: '#44516A',
+    color: "#44516A",
     fontSize: 14,
-    fontWeight: '500',
+    fontWeight: "500",
   },
   tipoTextoSelecionado: {
-    color: '#168553',
-    fontWeight: 'bold',
+    color: "#168553",
+    fontWeight: "bold",
   },
 
   /* ===== Dropdowns ===== */
   dropdown: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: '#DDE5DF',
+    borderColor: "#DDE5DF",
     borderRadius: 12,
     paddingHorizontal: 14,
     paddingVertical: 14,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   dropdownTexto: {
     fontSize: 14,
-    color: '#202923',
+    color: "#202923",
     flex: 1,
   },
   dropdownPlaceholder: {
-    color: '#97A19A',
+    color: "#97A19A",
   },
   dropdownSeta: {
     fontSize: 12,
-    color: '#168553',
+    color: "#168553",
     marginLeft: 10,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   dropdownLista: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: '#DDE5DF',
+    borderColor: "#DDE5DF",
     borderRadius: 12,
     marginTop: 8,
-    overflow: 'hidden',
+    overflow: "hidden",
     elevation: 2,
   },
   dropdownScroll: {
@@ -514,26 +516,26 @@ const styles = StyleSheet.create({
     paddingHorizontal: 14,
     paddingVertical: 12,
     borderBottomWidth: 1,
-    borderBottomColor: '#F0F4F1',
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
+    borderBottomColor: "#F0F4F1",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
   },
   dropdownItemSelecionado: {
-    backgroundColor: '#E5F7ED',
+    backgroundColor: "#E5F7ED",
   },
   dropdownItemTexto: {
     fontSize: 13,
-    color: '#44516A',
+    color: "#44516A",
   },
   dropdownItemTextoSelecionado: {
-    color: '#168553',
-    fontWeight: 'bold',
+    color: "#168553",
+    fontWeight: "bold",
   },
   dropdownCheck: {
-    color: '#168553',
+    color: "#168553",
     fontSize: 14,
-    fontWeight: 'bold',
+    fontWeight: "bold",
     marginLeft: 10,
   },
 
@@ -542,15 +544,15 @@ const styles = StyleSheet.create({
     paddingTop: 14,
   },
   contador: {
-    color: '#849087',
+    color: "#849087",
     fontSize: 11,
-    textAlign: 'right',
+    textAlign: "right",
     marginTop: 6,
   },
   anonimoCard: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: '#FFFFFF',
+    flexDirection: "row",
+    alignItems: "center",
+    backgroundColor: "#FFFFFF",
     borderRadius: 14,
     padding: 14,
     marginBottom: 22,
@@ -563,32 +565,32 @@ const styles = StyleSheet.create({
     backgroundColor: VERDE,
     paddingVertical: 16,
     borderRadius: 12,
-    alignItems: 'center',
+    alignItems: "center",
     elevation: 2,
   },
   botaoEnviarTexto: {
-    color: '#FFFFFF',
+    color: "#FFFFFF",
     fontSize: 15,
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   botaoCancelar: {
-    backgroundColor: '#FFFFFF',
+    backgroundColor: "#FFFFFF",
     borderWidth: 1,
-    borderColor: '#DDE5DF',
+    borderColor: "#DDE5DF",
     paddingVertical: 15,
     borderRadius: 12,
-    alignItems: 'center',
+    alignItems: "center",
     marginTop: 12,
   },
   botaoCancelarTexto: {
-    color: '#44516A',
+    color: "#44516A",
     fontSize: 14,
-    fontWeight: '600',
+    fontWeight: "600",
   },
   rodape: {
-    color: '#849087',
+    color: "#849087",
     fontSize: 11,
-    textAlign: 'center',
+    textAlign: "center",
     marginTop: 18,
   },
 });
