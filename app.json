@@ -1,0 +1,11 @@
+{
+  "expo": {
+    "name": "ouvidoriaIFPE",
+    "slug": "ouvidoriaIFPE",
+    "version": "1.0.0",
+    "android": { "package": "br.edu.ifpe.ouvidoria" },
+    "ios": { "bundleIdentifier": "br.edu.ifpe.ouvidoria" },
+    "extra": { "eas": { "projectId": "63559744-58ab-4fb0-8058-9d720a689dcb" } },
+    "plugins": ["expo-status-bar", "expo-font"]
+  }
+}
